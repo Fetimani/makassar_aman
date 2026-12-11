@@ -1,0 +1,47 @@
+MAKASSAR AMAN v14 - PANDUAN UPLOAD & UPGRADE (InfinityFree)
+============================================================
+
+PERSYARATAN
+- PHP 7.4 atau lebih baru (pilih di panel InfinityFree: Select PHP Version). Ekstensi mbstring & PDO MySQL (bawaan).
+- Basis data MySQL yang sudah ada (config/database.php TIDAK diubah di versi ini; kredensial Anda tetap dipakai).
+
+LANGKAH UPGRADE DARI v13 (data laporan TETAP AMAN)
+1. Cadangkan dulu: phpMyAdmin > Export basis data, dan unduh folder /htdocs/ lama.
+2. PENTING: ZIP ini TIDAK memuat folder assets/images (gambar hero, Dara, favicon). Folder itu sudah ada di
+   server Anda; JANGAN dihapus atau dikosongkan. Cukup timpa file lain.
+   Ekstrak ZIP ini, upload SEMUA isinya ke /htdocs/ (timpa file lama).
+   - Jika Anda sudah mengisi config/database.php dengan kredensial sendiri, JANGAN menimpanya dengan versi dari ZIP
+     jika kredensial di ZIP berbeda. (ZIP ini memakai kredensial yang ada pada v13.)
+   - Pastikan file tersembunyi ikut terunggah: .htaccess (di root, config/, includes/, database/, admin/includes/,
+     assets/uploads/laporan/, uploads/laporan/). Di FileZilla aktifkan "Tampilkan file tersembunyi".
+3. Buka situs sekali (halaman apa saja). Migrasi database berjalan OTOMATIS: kolom/tabel baru dibuat, laporan lama utuh.
+   Jika di panel admin muncul banner merah "Migrasi database belum selesai", jalankan database/migrasi_v14.sql
+   lewat phpMyAdmin (tab SQL).
+4. Login admin. Jika akun lama memakai password bawaan/lemah (admin123, password, admin, dll.), sistem MEMAKSA
+   Anda menggantinya sebelum bisa memakai panel. Akun lama otomatis menjadi Super Admin.
+5. Buat akun petugas di menu "Kelola Petugas" (Operator / Viewer). Password sementara tampil SATU KALI.
+6. Tekan Ctrl+F5 di browser agar CSS baru (style-mulus-v8.css) dimuat.
+
+INSTALASI BARU (basis data kosong)
+1. phpMyAdmin > Import: database/makassar_aman_hosting.sql (berisi 15 laporan contoh; hapus bila tidak diperlukan).
+2. Upload semua file ke /htdocs/ lalu buka /admin/login.php. Karena belum ada akun, tampil formulir
+   "Buat Akun Super Admin pertama". TIDAK ada akun bawaan.
+
+FITUR BARU v14
+Keamanan : tanpa akun bawaan; penguncian login (5 gagal/user, 8 gagal/IP -> 15 menit); sesi aman (HttpOnly, SameSite,
+           keluar otomatis 30 menit); wajib ganti password lemah; peran Super Admin/Operator/Viewer; log aktivitas;
+           honeypot + batas kecepatan + maks 5 laporan/jam per IP di formulir warga; .htaccess pelindung folder.
+Operasional: paginasi; filter tanggal/kecamatan/umur; urut terlama; status baru Ditolak & Duplikat (alasan wajib, tampil ke pelapor); buka kembali laporan
+           (Super Admin); ekspor CSV (mengikuti filter, aman dari injeksi rumus Excel); aksi massal; tautan Google Maps.
+Lanjutan   : grafik dashboard; peta admin; deteksi laporan serupa (<= 50 m, kategori sama); kelola kategori; kelola petugas; log aktivitas.
+Tidak termasuk (sesuai permintaan): kolom WhatsApp pelapor, foto bukti penyelesaian.
+
+PENGATURAN
+Ubah batas SLA, batas login, timeout sesi, dll. di config/pengaturan.php (angka saja, tidak ada kredensial).
+
+CATATAN PENTING
+- Laporan berstatus Ditolak/Duplikat tidak dihitung di statistik, peta, dan "laporan terbaru" halaman publik.
+- Warga tetap dapat memantau laporan Ditolak/Duplikat lewat kode tiket (alasan tampil pada riwayat).
+- Segera GANTI password database di panel InfinityFree jika pernah dibagikan di tempat lain, lalu perbarui config/database.php.
+- Jika Cloudflare/proxy hosting membuat semua pengunjung tampak berasal dari satu IP, batas per-IP dapat terpicu lebih cepat;
+  naikkan LOGIN_MAKS_PER_IP / LAPOR_MAKS_PER_JAM di config/pengaturan.php.

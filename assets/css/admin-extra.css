@@ -1,0 +1,343 @@
+/* ====================================================================
+   MAKASSAR AMAN - Komponen Panel Admin (v14)
+   Dimuat hanya di halaman admin, setelah style-mulus-v8.css
+   ==================================================================== */
+
+/* --- Sub-navigasi admin --- */
+.admin-subnav {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+.admin-subnav-inner {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 0;
+    scrollbar-width: thin;
+}
+.admin-subnav a {
+    padding: 13px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+}
+.admin-subnav a:hover { color: var(--navy); }
+.admin-subnav a.is-active { color: var(--primary); border-bottom-color: var(--primary); }
+.admin-role-chip {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    background: rgba(255,255,255,0.14);
+    color: #e2e8f0;
+    margin-left: 6px;
+}
+
+/* --- Pesan flash --- */
+.flash {
+    border-radius: var(--radius-sm);
+    padding: 13px 18px;
+    font-size: 13.5px;
+    margin-bottom: 20px;
+    line-height: 1.55;
+}
+.flash-success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+.flash-danger  { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+.flash-info    { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+.flash-warning { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+.flash code.pw-sementara {
+    font-size: 15px; font-weight: 800; background: #fff; border: 1px dashed currentColor;
+    padding: 2px 8px; border-radius: 6px; user-select: all;
+}
+
+/* --- KPI tambahan --- */
+.stats-grid.stats-grid-sekunder { margin-top: -12px; }
+.stat-card.ditolak .stat-icon   { background-color: var(--status-ditolak-bg); color: var(--status-ditolak); }
+.stat-card.duplikat .stat-icon  { background-color: var(--status-duplikat-bg); color: var(--status-duplikat); }
+.stat-card.terlambat .stat-icon { background-color: #fee2e2; color: #dc2626; }
+.stat-card.durasi .stat-icon    { background-color: #ede9fe; color: #6d28d9; }
+.stat-card.stat-link { text-decoration: none; color: inherit; }
+.stat-number.stat-number-kecil { font-size: 20px; }
+
+/* --- Grafik dashboard --- */
+.admin-chart-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.3fr;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+.admin-chart-card {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 16px 18px 12px;
+}
+.admin-chart-card h3 { font-size: 13.5px; font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+.admin-chart-box { position: relative; height: 230px; }
+@media (max-width: 1000px) { .admin-chart-grid { grid-template-columns: 1fr; } }
+
+/* --- Filter lanjutan --- */
+.admin-filter-form { flex-wrap: wrap; }
+.admin-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+.admin-filter-grid label.mini {
+    display: block; font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px;
+}
+.admin-filter-check { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--navy); height: 40px; }
+.admin-filter-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; width: 100%; align-items: center; }
+
+/* --- Aksi massal --- */
+.bulk-bar {
+    display: none;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 12px 20px;
+    background: #f0f9ff;
+    border-bottom: 1px solid #bae6fd;
+    font-size: 13px;
+}
+.bulk-bar.is-visible { display: flex; }
+.bulk-bar select, .bulk-bar input[type=text] { height: 36px; font-size: 13px; }
+.bulk-count { font-weight: 700; color: var(--primary-dark); }
+
+/* --- Tabel --- */
+.admin-data-table td.col-cek, .admin-data-table th.col-cek { width: 34px; text-align: center; }
+.aging {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+.aging-merah  { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+.aging-kuning { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.link-peta { font-size: 12px; color: var(--primary); text-decoration: none; white-space: nowrap; }
+.link-peta:hover { text-decoration: underline; }
+.dinas-chip {
+    font-size: 11.5px; font-weight: 600; color: #4338ca; background: #eef2ff;
+    border: 1px solid #c7d2fe; padding: 2px 8px; border-radius: 9999px; white-space: nowrap;
+}
+.dinas-kosong { font-size: 12px; color: var(--text-light, #94a3b8); font-style: italic; }
+
+/* --- Paginasi --- */
+.pagination {
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-top: 1px solid var(--border-color); background: #fff; font-size: 13px;
+}
+.pagination-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.pagination-links a, .pagination-links span {
+    min-width: 34px; height: 34px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none; color: var(--navy); font-weight: 600;
+}
+.pagination-links a:hover { background: var(--primary-subtle); }
+.pagination-links .is-current { background: var(--primary); color: #fff; border-color: var(--primary); }
+.pagination-links .is-disabled { color: #cbd5e1; }
+
+/* --- Tombol tambahan --- */
+.btn-danger-admin {
+    background: #dc2626; color: #fff; border: 1px solid #b91c1c;
+    padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 700; font-size: 14px; cursor: pointer;
+}
+.btn-danger-admin:hover { background: #b91c1c; }
+.btn-ghost-sm {
+    background: #fff; color: var(--navy); border: 1px solid var(--border-color);
+    padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block;
+}
+.btn-ghost-sm:hover { background: var(--bg-subtle); }
+.btn-ghost-sm.danger { color: #b91c1c; border-color: #fecaca; }
+
+/* --- Pilihan status pada halaman detail --- */
+.status-choice { display: grid; gap: 10px; margin-bottom: 18px; }
+.status-choice label {
+    display: flex; gap: 12px; align-items: flex-start;
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer; background: #fff;
+}
+.status-choice label:hover { background: var(--bg-subtle); }
+.status-choice input[type=radio] { margin-top: 4px; }
+.status-choice label.is-selected { border-color: var(--primary); background: var(--primary-subtle); }
+.status-choice .sc-title { font-weight: 700; font-size: 14px; color: var(--navy); }
+.status-choice .sc-desc { font-size: 12.5px; color: var(--text-muted); }
+.field-conditional { display: none; margin-bottom: 18px; }
+.field-conditional.is-visible { display: block; }
+
+/* --- Laporan serupa --- */
+.similar-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.similar-item {
+    border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; background: #fff;
+}
+.similar-item .si-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
+.similar-item .si-kode { font-family: monospace; font-weight: 800; color: var(--navy); text-decoration: none; }
+.similar-item .si-jarak { font-size: 12px; color: #b45309; font-weight: 700; }
+.similar-item .si-aksi { margin-top: 8px; }
+
+/* --- Master data / petugas: daftar kartu dengan form --- */
+.item-card {
+    background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius-md);
+    padding: 14px 16px; margin-bottom: 12px;
+}
+.item-card.is-nonaktif { background: #f8fafc; opacity: .85; }
+.item-card-grid { display: grid; grid-template-columns: 1.2fr 1.6fr auto; gap: 10px; align-items: end; }
+.item-card-grid.dinas { grid-template-columns: 1fr auto; }
+.item-card-grid.petugas { grid-template-columns: 1fr 1fr 1fr auto; }
+.item-meta { font-size: 12px; color: var(--text-muted); margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }
+.item-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 800px) {
+    .item-card-grid, .item-card-grid.dinas, .item-card-grid.petugas { grid-template-columns: 1fr; }
+}
+.tab-bar { display: flex; gap: 6px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.tab-bar a {
+    padding: 10px 18px; font-weight: 700; font-size: 14px; color: var(--text-muted); text-decoration: none;
+    border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.tab-bar a.is-active { color: var(--primary); border-bottom-color: var(--primary); }
+.badge-role {
+    display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 9999px;
+}
+.badge-role.super_admin { background: #fef3c7; color: #92400e; }
+.badge-role.operator { background: #e0f2fe; color: #075985; }
+.badge-role.viewer { background: #f1f5f9; color: #475569; }
+.badge-off { background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 9999px; }
+
+.form-narrow { max-width: 520px; }
+.panel-note { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.55; }
+
+/* --- Peta admin --- */
+#adminMap { height: 70vh; min-height: 420px; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+.map-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); margin: 10px 2px 0; }
+.map-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+
+@media print {
+    .admin-subnav, .bulk-bar, .pagination, .admin-chart-grid, .no-print { display: none !important; }
+}
+
+/* Judul merek pada bilah atas admin harus terbaca di latar gelap */
+.admin-navbar .brand-title { color: #ffffff !important; }
+.admin-navbar .brand-title span { color: #D99B26 !important; }
+
+/* ====================================================================
+   Bilah atas admin (v14.1) - satu baris, ringkas
+   ==================================================================== */
+.adm-bar {
+    background: #182C34;
+    border-bottom: 2px solid #D99B26;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.adm-bar-inner {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 58px;
+}
+.adm-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+.adm-brand-logo {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: #0B5D51;
+    color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.adm-brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    color: #ffffff;
+    line-height: 1;
+}
+.adm-brand-name span { color: #D99B26; }
+
+.adm-nav {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    height: 100%;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.adm-nav::-webkit-scrollbar { display: none; }
+.adm-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #aebcc4;
+    text-decoration: none;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color .15s ease, background-color .15s ease;
+}
+.adm-nav a:hover { color: #ffffff; background: rgba(255,255,255,.05); }
+.adm-nav a.is-active { color: #ffffff; border-bottom-color: #D99B26; }
+
+.adm-user { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.adm-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 600; color: #aebcc4; text-decoration: none;
+}
+.adm-link:hover { color: #ffffff; }
+.adm-sep { width: 1px; height: 24px; background: rgba(255,255,255,.16); }
+.adm-profile { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.adm-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D99B26; color: #182C34;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+.adm-profile-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.adm-profile-name {
+    font-size: 13px; font-weight: 700; color: #ffffff;
+    max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.adm-profile-role { font-size: 11px; color: #94a3b8; }
+.adm-logout {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 600; color: #e2e8f0; text-decoration: none;
+    border: 1px solid rgba(255,255,255,.18);
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.adm-logout:hover { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
+@media (max-width: 900px) {
+    .adm-bar-inner { gap: 14px; }
+    .adm-profile-text, .adm-link-text, .adm-sep { display: none; }
+}
+@media (max-width: 560px) {
+    .adm-brand-name { display: none; }
+    .adm-nav a { padding: 0 10px; }
+    .adm-link { display: none; }
+    .adm-logout span { display: none; }
+    .adm-logout { padding: 7px 9px; }
+}
+
+/* Baris KPI sekunder: tiga kartu */
+.stats-grid.stats-grid-tiga { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .stats-grid.stats-grid-tiga { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .stats-grid.stats-grid-tiga { grid-template-columns: 1fr; } }
